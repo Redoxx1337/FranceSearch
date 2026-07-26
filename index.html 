@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>France Tool · OSINT</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>FRANCE <span>TOOL</span></h1>
+            <div class="header-actions">
+                <button class="gear" onclick="toggleSettings()">⚙</button>
+            </div>
+        </div>
+
+        <!-- SEARCH BOX -->
+        <div class="search-box">
+            <span class="search-icon" onclick="doSearch()">🔍</span>
+            <input type="text" id="searchInput" placeholder="Phone, Email, IP, Domain, Login..." />
+            <span class="search-type-badge" id="typeBadge" onclick="cycleType()">📱 Phone</span>
+        </div>
+
+        <!-- SUCCESS MESSAGE -->
+        <div class="success-msg" id="successMsg">
+            ✅ Успешно найдено! Перейдите в раздел <span class="highlight" onclick="switchTab('results')">результаты</span>
+        </div>
+
+        <!-- TABS -->
+        <div class="tabs">
+            <div class="tab active" data-tab="results" onclick="switchTab('results')">📊 Результаты</div>
+            <div class="tab" data-tab="history" onclick="switchTab('history')">📂 История</div>
+        </div>
+
+        <!-- PANEL: RESULTS -->
+        <div class="panel active" id="panelResults">
+            <div class="results-panel" id="resultsPanel">
+                <div class="empty">Введите запрос и нажмите 🔍</div>
+            </div>
+        </div>
+
+        <!-- PANEL: HISTORY -->
+        <div class="panel" id="panelHistory">
+            <div class="history-list" id="historyList">
+                <div class="empty-history">История пуста</div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">France Tool v2.0 · Все данные из открытых источников</div>
+
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSettings()">&times;</span>
+            <h2>⚙️ Настройки</h2>
+            <div class="field">
+                <label>🌙 Тема</label>
+                <select id="themeSelect" onchange="applyTheme(this.value)">
+                    <option value="dark">Тёмная</option>
+                    <option value="light">Светлая</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>🌐 Язык</label>
+                <select id="langSelect" onchange="applyLang(this.value)">
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <button class="btn-support-dark" onclick="window.open('http://t.me/send?start=IVXhs6obU4FV','_blank')">☕ Поддержать</button>
+            <button class="btn-save" onclick="closeSettings()">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
